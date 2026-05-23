@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - IDAP</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="logo">
+                <h1>IDAP</h1>
+                <span class="tagline">Settings</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn" data-page="dashboard">Dashboard</button>
+                <button class="nav-btn" data-page="reports">Reports</button>
+                <button class="nav-btn active" data-page="settings">Settings</button>
+            </nav>
+            <div class="user-menu">
+                <span class="user-name">Admin</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <main class="main-content settings-layout">
+            <aside class="settings-nav">
+                <h3>Settings</h3>
+                <button class="settings-btn active" data-section="general">General</button>
+                <button class="settings-btn" data-section="appearance">Appearance</button>
+                <button class="settings-btn" data-section="notifications">Notifications</button>
+                <button class="settings-btn" data-section="data">Data & Sync</button>
+                <button class="settings-btn" data-section="security">Security</button>
+            </aside>
+
+            <section class="settings-content">
+                <div class="settings-section active" id="generalSection">
+                    <h2>General Settings</h2>
+                    <div class="setting-group">
+                        <label>Language</label>
+                        <select id="languageSelect" class="setting-input">
+                            <option value="en">English</option>
+                            <option value="zh">中文</option>
+                            <option value="es">Español</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Timezone</label>
+                        <select id="timezoneSelect" class="setting-input">
+                            <option value="UTC">UTC</option>
+                            <option value="EST">Eastern Time</option>
+                            <option value="PST">Pacific Time</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label>Currency</label>
+                        <select id="currencySelect" class="setting-input">
+                            <option value="USD">USD ($)</option>
+                            <option value="EUR">EUR (€)</option>
+                            <option value="CNY">CNY (¥)</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="saveGeneral">Save Changes</button>
+                </div>
+
+                <div class="settings-section" id="appearanceSection">
+                    <h2>Appearance</h2>
+                    <div class="setting-group">
+                        <label>Theme</label>
+                        <div class="theme-options">
+                            <button class="theme-btn active" data-theme="light">Light</button>
+                            <button class="theme-btn" data-theme="dark">Dark</button>
+                            <button class="theme-btn" data-theme="auto">Auto</button>
+                        </div>
+                    </div>
+                    <div class="setting-group">
+                        <label>Accent Color</label>
+                        <input type="color" id="accentColor" class="color-input" value="#0066cc">
+                    </div>
+                    <div class="setting-group">
+                        <label>Font Size</label>
+                        <select id="fontSizeSelect" class="setting-input">
+                            <option value="small">Small</option>
+                            <option value="medium">Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="saveAppearance">Save Changes</button>
+                </div>
+
+                <div class="settings-section" id="notificationsSection">
+                    <h2>Notifications</h2>
+                    <div class="setting-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="emailNotif" checked>
+                            Email Notifications
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="pushNotif" checked>
+                            Push Notifications
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="soundNotif">
+                            Sound Effects
+                        </label>
+                    </div>
+                    <button class="btn btn-primary" id="saveNotifications">Save Changes</button>
+                </div>
+
+                <div class="settings-section" id="dataSection">
+                    <h2>Data & Sync</h2>
+                    <div class="setting-group">
+                        <label>Auto Refresh Interval</label>
+                        <select id="refreshInterval" class="setting-input">
+                            <option value="30">30 seconds</option>
+                            <option value="60">1 minute</option>
+                            <option value="300">5 minutes</option>
+                            <option value="0">Disabled</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="autoSync" checked>
+                            Auto Sync
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>Cache Size</label>
+                        <span id="cacheSize">0 MB</span>
+                        <button class="btn btn-secondary btn-small" id="clearCache">Clear Cache</button>
+                    </div>
+                    <button class="btn btn-primary" id="saveDataSettings">Save Changes</button>
+                </div>
+
+                <div class="settings-section" id="securitySection">
+                    <h2>Security</h2>
+                    <div class="setting-group">
+                        <label>Two-Factor Authentication</label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="twoFactor">
+                            Enable 2FA
+                        </label>
+                    </div>
+                    <div class="setting-group">
+                        <label>Session Timeout</label>
+                        <select id="sessionTimeout" class="setting-input">
+                            <option value="15">15 minutes</option>
+                            <option value="30">30 minutes</option>
+                            <option value="60">1 hour</option>
+                            <option value="never">Never</option>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <button class="btn btn-secondary" id="exportData">Export All Data</button>
+                        <button class="btn btn-danger" id="deleteAccount">Delete Account</button>
+                    </div>
+                    <button class="btn btn-primary" id="saveSecurity">Save Changes</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 IDAP. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script type="module">
+        import App from './js/core/app.js';
+        const app = new App();
+        app.initSettings();
+    </script>
+</body>
+</html>

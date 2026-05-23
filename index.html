@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IDAP - Interactive Data Analytics Platform</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+    <div id="app">
+        <header class="header">
+            <div class="logo">
+                <h1>IDAP</h1>
+                <span class="tagline">Interactive Data Analytics Platform</span>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+                <button class="nav-btn" data-page="reports">Reports</button>
+                <button class="nav-btn" data-page="settings">Settings</button>
+            </nav>
+            <div class="user-menu">
+                <span class="user-name">Admin</span>
+                <div class="avatar">A</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <aside class="sidebar">
+                <div class="filter-section">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <label>Date Range</label>
+                        <input type="date" id="startDate" class="date-input">
+                        <input type="date" id="endDate" class="date-input">
+                    </div>
+                    <div class="filter-group">
+                        <label>Category</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="food">Food</option>
+                            <option value="books">Books</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status</label>
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                    <button id="applyFilters" class="btn btn-primary">Apply Filters</button>
+                    <button id="resetFilters" class="btn btn-secondary">Reset</button>
+                </div>
+
+                <div class="quick-stats">
+                    <h3>Quick Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Records</span>
+                        <span class="stat-value" id="totalRecords">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Filtered Records</span>
+                        <span class="stat-value" id="filteredRecords">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Last Update</span>
+                        <span class="stat-value" id="lastUpdate">-</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="content-area">
+                <div class="chart-section">
+                    <h2>Sales Overview</h2>
+                    <div class="chart-container" id="chartContainer">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                    <div class="chart-controls">
+                        <button class="btn btn-small" id="refreshChart">Refresh</button>
+                        <button class="btn btn-small" id="exportChart">Export</button>
+                    </div>
+                </div>
+
+                <div class="table-section">
+                    <div class="table-header">
+                        <h2>Data Table</h2>
+                        <div class="table-actions">
+                            <input type="text" id="searchInput" class="search-input" placeholder="Search...">
+                            <button class="btn btn-small" id="addRow">Add Row</button>
+                            <button class="btn btn-small" id="exportTable">Export CSV</button>
+                        </div>
+                    </div>
+                    <div class="table-container" id="tableContainer">
+                        <table id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="id">ID <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="name">Name <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="category">Category <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="value">Value <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="status">Status <span class="sort-icon">↕</span></th>
+                                    <th class="sortable" data-sort="date">Date <span class="sort-icon">↕</span></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="pagination">
+                        <button class="btn btn-small" id="prevPage">Previous</button>
+                        <span class="page-info">Page <span id="currentPage">1</span> of <span id="totalPages">1</span></span>
+                        <button class="btn btn-small" id="nextPage">Next</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 IDAP. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Help</a>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            <h2 id="modalTitle">Modal</h2>
+            <div id="modalBody"></div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modalCancel">Cancel</button>
+                <button class="btn btn-primary" id="modalConfirm">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        import App from './js/core/app.js';
+        import StateManager from './js/core/state.js';
+        import EventBus from './js/core/eventBus.js';
+
+        const app = new App();
+        app.init();
+    </script>
+</body>
+</html>

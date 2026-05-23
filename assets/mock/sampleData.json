@@ -1,0 +1,7 @@
+[
+    {"id": 1, "name": "Product A", "category": "electronics", "value": 299, "status": "active", "date": "2024-03-15", "quantity": 50, "price": "299.00", "vendor": "Vendor 1", "region": "North", "rating": "4.5"},
+    {"id": 2, "name": "Product B", "category": "clothing", "value": 89, "status": "active", "date": "2024-03-14", "quantity": 120, "price": "89.00", "vendor": "Vendor 2", "region": "South", "rating": "4.2"},
+    {"id": 3, "name": "Product C", "category": "food", "value": 45, "status": "pending", "date": "2024-03-13", "quantity": 200, "price": "45.00", "vendor": "Vendor 3", "region": "East", "rating": "4.8"},
+    {"id": 4, "name": "Product D", "category": "books", "value": 25, "status": "inactive", "date": "2024-03-12", "quantity": 80, "price": "25.00", "vendor": "Vendor 4", "region": "West", "rating": "4.0"},
+    {"id": 5, "name": "Product E", "category": "home", "value": 450, "status": "active", "date": "2024-03-11", "quantity": 30, "price": "450.00", "vendor": "Vendor 5", "region": "North", "rating": "4.7"}
+]

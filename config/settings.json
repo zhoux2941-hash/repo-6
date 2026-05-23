@@ -1,0 +1,56 @@
+{
+  "app": {
+    "name": "IDAP",
+    "version": "1.0.0",
+    "description": "Interactive Data Analytics Platform"
+  },
+  "settings": {
+    "theme": "light",
+    "language": "en",
+    "timezone": "UTC",
+    "currency": "USD"
+  },
+  "pagination": {
+    "pageSize": 50,
+    "maxPages": 100
+  },
+  "cache": {
+    "enabled": true,
+    "ttl": 300000,
+    "maxSize": 500
+  },
+  "sync": {
+    "interval": 30000,
+    "retryAttempts": 3,
+    "retryDelay": 5000
+  },
+  "export": {
+    "formats": ["csv", "json", "xml", "txt"],
+    "defaultFormat": "csv",
+    "maxRecords": 100000
+  },
+  "charts": {
+    "animationDuration": 300,
+    "colors": {
+      "primary": "#0066cc",
+      "secondary": "#6c757d",
+      "success": "#28a745",
+      "warning": "#ffc107",
+      "danger": "#dc3545"
+    }
+  },
+  "notifications": {
+    "duration": 3000,
+    "maxVisible": 3,
+    "position": "bottom-right"
+  },
+  "virtualScroll": {
+    "enabled": true,
+    "itemHeight": 40,
+    "bufferSize": 5
+  },
+  "filters": {
+    "dateFormat": "YYYY-MM-DD",
+    "debounceDelay": 300
+  }
+}
